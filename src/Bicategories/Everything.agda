@@ -4,6 +4,7 @@ import Bicategories
 import Bicategories.Applications.Categories.Completion
 import Bicategories.Applications.Categories.Completion.Maps
 import Bicategories.Applications.Categories.CompletionFunctor
+import Bicategories.Applications.Categories.DiagramCompletion
 import Bicategories.Applications.Categories.FullSubbicategory
 import Bicategories.Applications.Categories.FunctorComparison
 import Bicategories.Applications.Categories.Obstruction
@@ -16,6 +17,7 @@ import Bicategories.Applications.Choice
 import Bicategories.Applications.Classification
 import Bicategories.Applications.Groupoids.Completion
 import Bicategories.Applications.Groupoids.Completion.Maps
+import Bicategories.Applications.Groupoids.DiagramCompletion
 import Bicategories.Applications.Localization
 import Bicategories.Applications.OneTypes
 import Bicategories.Applications.Presentation
@@ -41,6 +43,7 @@ import Bicategories.Examples.TerminalComparison
 import Bicategories.FullSubbicategory
 import Bicategories.Instances.Categories
 import Bicategories.Instances.Groupoids
+import Bicategories.Instances.LocallyDiscrete
 import Bicategories.Instances.Opposite
 import Bicategories.Instances.Pseudofunctors
 import Bicategories.Instances.Pseudofunctors.Base

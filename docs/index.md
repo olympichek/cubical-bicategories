@@ -72,6 +72,10 @@ Three canonical maps describe what happens to arrows and objects.
 
 A **groupoid** is a category in which every arrow is invertible. The same comparisons hold for groupoids, with the same criteria on the canonical maps. In particular, $\operatorname{RC}_2(\operatorname{Frac}(\mathrm{GPD})) = \mathrm{UNIVGPD}$, and $\mathrm{AC}_0$ together with set covers of 1-types gives $\operatorname{RC}_2(\mathrm{STRICTGPD}) = \mathrm{UNIVGPD}$. The computed equalities for categories and groupoids identify their completion units with the stated comparison maps. [Groupoid fraction computation](../src/Bicategories/Applications/Groupoids/Completion.lagda.md?plain=1#L39) · [Strict groupoid computation](../src/Bicategories/Applications/Groupoids/Completion.lagda.md?plain=1#L60) · [Concrete instances](../src/Bicategories/Instances/SmallCompletions.lagda.md)
 
+## Completing strict diagrams
+
+Objectwise Rezk completion takes an ordinary diagram of strict categories to a pseudofunctor valued in univalent categories. When the diagram consists of strict groupoids, every arrow in each completed category is invertible, so the pseudofunctor takes values in univalent groupoids. [Diagram completion](../src/Bicategories/Applications/Categories/DiagramCompletion.lagda.md) · [Groupoid diagrams](../src/Bicategories/Applications/Groupoids/DiagramCompletion.lagda.md)
+
 ## Typechecking
 
 Use [Agda 2.9.0](https://github.com/agda/agda/releases/tag/v2.9.0) and [Cubical revision `c37782b`](https://github.com/agda/cubical/tree/c37782bb4e382dc41035e0970409a0c17b55e6ce). Register the Cubical checkout’s `cubical.agda-lib` with Agda once. [Library registration](https://agda.readthedocs.io/en/latest/tools/package-system.html#installing-libraries)
