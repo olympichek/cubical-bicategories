@@ -17,6 +17,7 @@ import Bicategories.Applications.Classification
 import Bicategories.Applications.Groupoids.Completion
 import Bicategories.Applications.Groupoids.Completion.Maps
 import Bicategories.Applications.Localization
+import Bicategories.Applications.OneTypes
 import Bicategories.Applications.Presentation
 import Bicategories.Applications.Presentation.Roofs
 import Bicategories.Applications.StrictComparison
