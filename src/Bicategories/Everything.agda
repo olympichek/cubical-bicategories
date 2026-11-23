@@ -7,6 +7,7 @@ import Bicategories.Applications.Categories.CompletionFunctor
 import Bicategories.Applications.Categories.DiagramCompletion
 import Bicategories.Applications.Categories.FullSubbicategory
 import Bicategories.Applications.Categories.FunctorComparison
+import Bicategories.Applications.Categories.Maximality
 import Bicategories.Applications.Categories.Obstruction
 import Bicategories.Applications.Categories.Obstruction.Points
 import Bicategories.Applications.Categories.Reflection

@@ -72,6 +72,10 @@ Three canonical maps describe what happens to arrows and objects.
 
 A **groupoid** is a category in which every arrow is invertible. The same comparisons hold for groupoids, with the same criteria on the canonical maps. In particular, $\mathrm{RC}_2(\mathrm{Frac}(\mathrm{GPD})) = \mathrm{UNIVGPD}$, and $\mathrm{AC}_0$ together with set covers of 1-types gives $\mathrm{RC}_2(\mathrm{STRICTGPD}) = \mathrm{UNIVGPD}$. The computed equalities for categories and groupoids identify their completion units with the stated comparison maps. [Groupoid fraction computation](src/Bicategories/Applications/Groupoids/Completion.lagda.md?plain=1#L39) · [Strict groupoid computation](src/Bicategories/Applications/Groupoids/Completion.lagda.md?plain=1#L60) · [Concrete instances](src/Bicategories/Instances/SmallCompletions.lagda.md)
 
+## Maximality of the bicategory of univalent categories
+
+**$\mathrm{UNIVCAT}$ is the largest locally univalent full subbicategory of $\mathrm{CAT}$.** If a precategory $C$ belongs to such a subbicategory, its endofunctor category is the hom-category from $C$ to itself and is therefore univalent. Constant endofunctors and evaluation at an object then give univalence of $C$. [Maximality proof](src/Bicategories/Applications/Categories/Maximality.lagda.md)
+
 ## Completing strict diagrams
 
 Objectwise Rezk completion takes an ordinary diagram of strict categories to a pseudofunctor valued in univalent categories. When the diagram consists of strict groupoids, every arrow in each completed category is invertible, so the pseudofunctor takes values in univalent groupoids. [Diagram completion](src/Bicategories/Applications/Categories/DiagramCompletion.lagda.md) · [Groupoid diagrams](src/Bicategories/Applications/Groupoids/DiagramCompletion.lagda.md)
