@@ -7,7 +7,7 @@ This module gives concrete computations of the small bicategorical Rezk completi
 module Bicategories.Instances.SmallCompletions where
 
 open import Cubical.Foundations.Prelude
-open import Cubical.Foundations.Equiv using (_≃_)
+open import Cubical.Foundations.Equiv using (_≃_; _∙ₑ_; invEq)
 open import Bicategories.Base using (Bicategory)
 open import Bicategories.WeakBiequivalence.Base using (isWeakBiequivalence)
 open import Bicategories.Localization.Base using (isLocalization)
@@ -18,14 +18,18 @@ open import Cubical.Categories.Equivalence.WeakEquivalence using (isWeakEquivale
 open import Bicategories.Categories.RezkCompletion using (RezkCompletion; unit)
 import Bicategories.Categories.Instances.RezkByHIT as HIT
 import Bicategories.RezkCompletion.Construction.Small as Small
-open import Bicategories.Applications.Choice using (SetChoice)
+open import Bicategories.Applications.Choice using
+  (SetChoice; OneTypeChoice; setChoice×setsCover1Types≃oneTypeChoice)
 open import Bicategories.Applications.Presentation using (SetsCover1Types)
-open import Bicategories.Instances.Categories using (UNIVCAT; STRICTCAT)
+open import Bicategories.Instances.Categories using (UNIVCAT; STRICTCAT; isUnivalentUNIVCAT)
 open import Bicategories.Instances.Groupoids using (UNIVGPD; STRICTGPD)
 open import Bicategories.Applications.Classification using (SmallLocalization; SmallArbitraryLocalization)
 open import Bicategories.Applications.Categories.Reflection using (module Biadjunction)
 import Bicategories.Applications.Categories.Completion as C
 import Bicategories.Applications.Groupoids.Completion as G
+import Bicategories.RezkCompletion.Base as RC₂
+open import Bicategories.RezkCompletion.Criterion using (makeIsRezkCompletion)
+open import Bicategories.RezkCompletion.Construction.Properties using (isWeakBiequivalenceUnit)
 
 open import Bicategories.Localization.Fractions.Base using (CategoryClass; allCategories; strictCategories)
 open import Bicategories.Localization.Fractions.Instances using (groupoids; strictGroupoids)
@@ -151,6 +155,26 @@ Restrict diagrams on the computed target along ordinary completion. Localization
   isWeakBiequivalenceLocalization≃SetChoice =
     C.isWeakBiequivalenceLocalization≃SetChoice O.complete O.weak S.smallLocalization
 
+```
+
+### When ordinary completion is the bicategorical Rezk completion
+
+The canonical pseudofunctor from strict categories to univalent categories exhibits its target as their Rezk completion exactly when $\mathrm{AC}_1$ holds at level $\ell$. In the forward direction every Rezk completion unit is a weak biequivalence. In the reverse direction the weak-unit criterion gives the universal property for univalent test bicategories at all universe levels.
+
+```agda
+  isWeakBiequivalenceCompletion≃OneTypeChoice :
+    isWeakBiequivalence canonical ≃ OneTypeChoice ℓ
+  isWeakBiequivalenceCompletion≃OneTypeChoice =
+    isWeakBiequivalenceCompletion≃SetChoice×SetsCover1Types ∙ₑ setChoice×setsCover1Types≃oneTypeChoice
+
+  isRezkCompletion→oneTypeChoice : RC₂.isRezkCompletion canonical → OneTypeChoice ℓ
+  isRezkCompletion→oneTypeChoice universal = isWeakBiequivalenceCompletion≃OneTypeChoice .fst
+    (isWeakBiequivalenceUnit {B = STRICTCAT ℓ}
+      (record { completion = UNIVCAT ℓ ; unit = canonical ; isCompletion = universal }))
+
+  oneTypeChoice→isRezkCompletion : OneTypeChoice ℓ → RC₂.isRezkCompletion canonical
+  oneTypeChoice→isRezkCompletion ac = makeIsRezkCompletion canonical isUnivalentUNIVCAT
+    (invEq isWeakBiequivalenceCompletion≃OneTypeChoice ac)
 ```
 
 ## Groupoids
