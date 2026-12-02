@@ -13,7 +13,7 @@ open import Cubical.Categories.Morphism using (invFlipSq; isIso→areInv)
 open import Cubical.Categories.NaturalTransformation
 open import Cubical.Categories.Equivalence.WeakEquivalence
 open import Bicategories.Pseudofunctor.Base
-open import Bicategories.Applications.Categories.CompletionFunctor
+open import Bicategories.Categories.CompletionFunctor
 import Bicategories.Categories.RezkCompletion as RC
 open import Bicategories.Localization.Fractions.Base
 open import Bicategories.Localization.Fractions.Inclusion

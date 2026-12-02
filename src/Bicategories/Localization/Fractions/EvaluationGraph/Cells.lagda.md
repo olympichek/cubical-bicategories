@@ -16,7 +16,7 @@ open import Cubical.Categories.Equivalence.WeakEquivalence
 open import Bicategories.Base
 open import Bicategories.Equivalence.Whiskering
 open import Bicategories.Pseudofunctor.Base
-open import Bicategories.Applications.Categories.CompletionFunctor
+open import Bicategories.Categories.CompletionFunctor
 import Bicategories.Categories.RezkCompletion as RC
 open import Bicategories.Localization.Base
 open import Bicategories.Localization.Fractions.Base

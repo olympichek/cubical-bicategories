@@ -16,7 +16,7 @@ open import Cubical.Categories.Equivalence using (WeakInverse)
 open import Cubical.Categories.Equivalence.WeakEquivalence
 open import Cubical.Categories.Instances.Functors
 open import Bicategories.Categories.RezkCompletion
-open import Bicategories.Applications.Categories.Reflection.Base using (reflectFunctor; reflectFunctorβ)
+open import Bicategories.Categories.Reflection.Base using (reflectFunctor; reflectFunctorβ)
 open import Bicategories.Localization.Fractions.Base
 
 module Invert {o h r s o' h' r' s'} {C : Category o h} {D : Category o' h'}

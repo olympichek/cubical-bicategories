@@ -188,8 +188,8 @@ Let $1$ denote the terminal category. For the pair $(G,1)$ the target is already
 open import Cubical.Categories.Instances.Functors
 open import Bicategories.Categories.RezkCompletion
 open import Bicategories.Categories.Instances.RezkByHIT
-open import Bicategories.Applications.Categories.FunctorComparison
-open import Bicategories.Applications.Categories.Reflection.Base
+open import Bicategories.Categories.FunctorComparison
+open import Bicategories.Categories.Reflection.Base
 
 module Tests
   (R : (D : Category ℓ-zero ℓ-zero) → RezkCompletion D ℓ-zero ℓ-zero)

@@ -18,7 +18,7 @@ open import Bicategories.Pseudofunctor.Base
 open import Bicategories.Pseudofunctor.Properties
 open import Bicategories.PseudonaturalTransformation.Base
 open import Bicategories.PseudonaturalTransformation.Restriction using (unpaste)
-open import Bicategories.Applications.Categories.CompletionFunctor using (module Construction)
+open import Bicategories.Categories.CompletionFunctor using (module Construction)
 open import Bicategories.Localization.Fractions.Base
 open import Bicategories.Localization.Fractions.Covers
 open import Bicategories.Localization.Fractions.SmallHoms

@@ -15,7 +15,7 @@ open import Cubical.Categories.NaturalTransformation
 open import Cubical.Categories.Instances.Functors
 open import Cubical.Categories.Equivalence.WeakEquivalence
 open import Bicategories.Categories.RezkCompletion
-open import Bicategories.Applications.Categories.Reflection.Base
+open import Bicategories.Categories.Reflection.Base
 open import Bicategories.Localization.Fractions.Base
 open import Bicategories.Localization.Fractions.IsoComma
 

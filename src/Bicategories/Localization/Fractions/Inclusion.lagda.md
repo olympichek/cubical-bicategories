@@ -25,7 +25,7 @@ open import Bicategories.Localization.Fractions.SmallHoms
 open import Bicategories.Localization.Fractions.Bicategory
 open import Bicategories.Localization.Fractions.Inversion
 open import Bicategories.Categories.RezkCompletion
-open import Bicategories.Applications.Categories.CompletionFunctor using (module Construction)
+open import Bicategories.Categories.CompletionFunctor using (module Construction)
 
 open Bicategory
 open Pseudofunctor using (F₀; F₁; Fₕ)

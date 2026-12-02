@@ -16,7 +16,7 @@ open import Bicategories.Equivalence
 open import Bicategories.Pseudofunctor.Base
 open import Bicategories.Pseudofunctor.Properties
 open import Bicategories.PseudonaturalTransformation.Base
-open import Bicategories.Applications.Categories.Reflection.Base using (reflectFunctorβ)
+open import Bicategories.Categories.Reflection.Base using (reflectFunctorβ)
 open import Bicategories.Categories.RezkCompletion
 open import Bicategories.Localization.Fractions.Base
 open import Bicategories.Localization.Fractions.Covers
