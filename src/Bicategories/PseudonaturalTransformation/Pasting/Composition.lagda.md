@@ -59,7 +59,7 @@ For naturality at a 2-cell, the top, middle and bottom edges change by $u,v,w$. 
 
 ```
 
-For the identity law, $I(x)$ is the square from $x\circ 1$ to $1\circ x$ given by the two unitors. Stacking the squares on $x$ and $y$ gives the square on $y\circ x$. The equality `collapse` makes the stacked unit equations into the unit equation for the composite.
+For the identity law, $I(x)$ is the square from $x\circ 1$ to $1\circ x$ given by the two unitors. Stacking the squares on $x$ and $y$ gives the square on $y\circ x$. The equality [`collapse`](Composition.lagda.md?plain=1#L73) makes the stacked unit equations into the unit equation for the composite.
 
 ```agda
   module Units {a b c} (f : Cell a a) (g : Cell b b) (h : Cell c c) (x : Cell a b) (y : Cell b c)
@@ -82,7 +82,7 @@ For the identity law, $I(x)$ is the square from $x\circ 1$ to $1\circ x$ given b
 
 ```
 
-For composable arrows there is a two-by-two grid. Pasting the composition laws of the two transformations gives a row-wise paste on one side. The composite transformation's law asks for the column-wise paste. `Grid₀` supplies interchange, and `collapse` puts the pasted equation in exactly that form.
+For composable arrows there is a two-by-two grid. Pasting the composition laws of the two transformations gives a row-wise paste on one side. The composite transformation's law asks for the column-wise paste. `Grid₀` supplies interchange, and [`collapse`](Composition.lagda.md?plain=1#L117) puts the pasted equation in exactly that form.
 
 ```agda
   module Composites {a b c d e k l m n}

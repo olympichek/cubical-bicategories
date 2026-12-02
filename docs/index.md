@@ -180,7 +180,7 @@ Objectwise Rezk completion takes an ordinary diagram of strict categories to a p
 
 Use [Agda 2.9.0](https://github.com/agda/agda/releases/tag/v2.9.0) and [Cubical revision `c37782b`](https://github.com/agda/cubical/tree/c37782bb4e382dc41035e0970409a0c17b55e6ce). Register the Cubical checkout’s `cubical.agda-lib` with Agda once. [Library registration](https://agda.readthedocs.io/en/latest/tools/package-system.html#installing-libraries)
 
-Import `Bicategories` to use the public API. To typecheck every module, run this command from the repository root.
+Import [`Bicategories`](../src/Bicategories.agda) to use the public API. To typecheck every module, run this command from the repository root.
 
 ```sh
 agda -Werror src/Bicategories/Everything.agda

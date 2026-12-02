@@ -32,6 +32,8 @@ def render(markdown, title, output, source=None):
     if source is not None:
         env["AGDA_DOC_SOURCE"] = source.as_posix()
         command.append(f"--lua-filter={DOCS / 'source-links.lua'}")
+        if source.suffix == ".md":
+            command.append(f"--lua-filter={DOCS / 'agda-terms.lua'}")
     subprocess.run(command, input=markdown, text=True, encoding="utf-8", cwd=ROOT, env=env, check=True)
 
 

@@ -64,11 +64,11 @@ module _ {a b c d e f w : Level} {B : Bicategory a b c} {L : Bicategory d e f} (
 
 ```
 
-Given an inverting diagram $F:B\to D$, the field `extends` asks for the mere existence of a factorization
+Given an inverting diagram $F:B\to D$, the field [`extends`](Base.lagda.md?plain=1#L77) asks for the mere existence of a factorization
 
 $$B\xrightarrow{J}L\xrightarrow{E}D,\qquad EJ\simeq F.$$
 
-The comparison is a pseudonatural transformation with invertible components. For two diagrams already defined on $L$, `transformations` says that restriction induces an equivalence between their categories of transformations and modifications.
+The comparison is a pseudonatural transformation with invertible components. For two diagrams already defined on $L$, [`transformations`](Base.lagda.md?plain=1#L81) says that restriction induces an equivalence between their categories of transformations and modifications.
 
 ```agda
   record isLocalizationAt (ℓOb ℓ₁ ℓ₂ : Level) : Type (profile ℓOb ℓ₁ ℓ₂) where
