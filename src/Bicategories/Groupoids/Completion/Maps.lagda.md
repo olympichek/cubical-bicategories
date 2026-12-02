@@ -167,6 +167,11 @@ The source records strictness and invertibility as two conditions on a category.
   fractionInclusion : Pseudofunctor (STRICTGPD ℓ) Q.fractions
   fractionInclusion = onStrict H.C.reflection
 
+  isFullyFaithfulFractionInclusion : (x y : Bicategory.Ob (STRICTGPD ℓ)) →
+    Functor.isFullyFaithful (fractionInclusion .Pseudofunctor.Fₕ x y)
+  isFullyFaithfulFractionInclusion x y = H.C.isFullyFaithfulMapHoms (flatten x) (flatten y)
+    (weak (cat (flatten y)) .isWeakEquivalence.fullfaith)
+
   private
     rawMarked : Loc.Marking Q.source ℓ
     rawMarked _ _ = isWeakEquivalence

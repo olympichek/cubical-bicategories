@@ -98,3 +98,34 @@ The same distinction applies to diagrams of groupoids. Localization classifies t
     G.isWeakBiequivalenceLocalization≃SetChoice {ℓ}
       HIT.smallCompletion HIT.isWeakEquivalenceUnit S.smallLocalization
 ```
+
+## Families of groups
+
+Using the small ordinary and bicategorical completions gives the four unit-compatible computations for families of groups and their saturation at the original universe profile.
+
+```agda
+open import Bicategories.Groupoids.Families.Base using (FAMGRP; skeletalInclusion)
+open import Bicategories.Pseudofunctor.Composition using (_∘P_)
+open import Bicategories.Groupoids.Saturation using (module FamilyMaps; module SaturatedMaps)
+
+module Families (ℓ : Level) where
+  open FamilyMaps {ℓ} HIT.smallCompletion HIT.isWeakEquivalenceUnit public
+  open SaturatedMaps {ℓ} HIT.smallCompletion HIT.isWeakEquivalenceUnit public
+  open G.SkeletalComparison {ℓ} HIT.smallCompletion HIT.isWeakEquivalenceUnit public
+
+  private module Paths = G.SkeletalPaths {ℓ} HIT.smallCompletion HIT.isWeakEquivalenceUnit
+  open Paths.FromFamilies (Small.package (FAMGRP ℓ)) public
+  open Paths.FromSaturation (Small.package SatFamGrp) public
+
+  module _ (ac : SetChoice ℓ) where
+    private
+      T = Small.package (FAMGRP ℓ)
+      V = Small.package (STRICTGPD ℓ)
+
+    rezkFamily≡RezkStrict : Small.Rezk (FAMGRP ℓ) ≡ Small.Rezk (STRICTGPD ℓ)
+    rezkFamily≡RezkStrict = G.rezkFamily≡RezkStrict ac T V
+
+    familyInclusionUnitPath : PathP (λ i → Pseudofunctor (FAMGRP ℓ) (rezkFamily≡RezkStrict i))
+      (Small.→Rezk (FAMGRP ℓ)) (Small.→Rezk (STRICTGPD ℓ) ∘P skeletalInclusion)
+    familyInclusionUnitPath = G.familyInclusionUnitPath ac T V
+```

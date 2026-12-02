@@ -198,3 +198,11 @@ module _ {ℓ} (R : (C : Category ℓ ℓ) → RezkCompletion C ℓ ℓ)
     localizationWeakUnitsEquiv Strict.marked J Strict.fractionInclusion loc (λ i j k → Strict.arbitraryFractionInclusion (raw i j k))
     ∙ₑ Strict.isWeakBiequivalenceInclusion≃SetChoice
 ```
+
+## Skeletal groupoids
+
+For a set-indexed family of groups the homwise lifting criterion is torsor choice, and the object criterion is splitting of connected components. Their conjunction computes the bicategorical completion in all univalent groupoids. [Criteria and completion units](Completion/Skeletal.lagda.md)
+
+```agda
+open import Bicategories.Groupoids.Completion.Skeletal public
+```

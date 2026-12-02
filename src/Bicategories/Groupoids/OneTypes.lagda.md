@@ -96,6 +96,10 @@ private
           ∙ sym (Category.⋆IdR D _) ∙ cong (funExt⁻ p x ∙_) (sym (G .F-id)))
 
     path = categoryPath underlying onObjects onArrows
+pathGroupoidOnObjects : ∀ {ℓ} (G : UNIVGPD ℓ .Ob) →
+  pathGroupoid (Category.ob (G .fst .fst) , isUnivalent.isGroupoid-ob (G .fst .snd)) ≡ G
+pathGroupoidOnObjects = recovers
+
 ```
 
 Changing the hom-categories along the object-function functors transfers
