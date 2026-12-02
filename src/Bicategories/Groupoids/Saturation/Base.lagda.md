@@ -32,10 +32,10 @@ module FamilyMaps {ℓ} (R : (C : Category ℓ ℓ) → RezkCompletion C ℓ ℓ
     index : Bicategory.Ob (FAMGRP ℓ) → Bicategory.Ob Strict.strictFractions
     index a = Pseudofunctor.F₀ Strict.fractionInclusion (a .fst)
 
-  SatFamGrp : Bicategory (ℓ-suc ℓ) ℓ ℓ
-  SatFamGrp = reindex Strict.strictFractions index
+  SATFAMGRP : Bicategory (ℓ-suc ℓ) ℓ ℓ
+  SATFAMGRP = reindex Strict.strictFractions index
 
-  saturation : Pseudofunctor (FAMGRP ℓ) SatFamGrp
+  saturation : Pseudofunctor (FAMGRP ℓ) SATFAMGRP
   saturation .Pseudofunctor.F₀ a = a
   saturation .Pseudofunctor.Fₕ x y = F .Pseudofunctor.Fₕ (x .fst) (y .fst)
   saturation .Pseudofunctor.unit x = F .Pseudofunctor.unit (x .fst)
@@ -50,10 +50,10 @@ module FamilyMaps {ℓ} (R : (C : Category ℓ ℓ) → RezkCompletion C ℓ ℓ
   saturation .Pseudofunctor.associator-law {v} {x} {y} {z} =
     F .Pseudofunctor.associator-law {v .fst} {x .fst} {y .fst} {z .fst}
 
-  saturatedToStrictFractions : Pseudofunctor SatFamGrp Strict.strictFractions
+  saturatedToStrictFractions : Pseudofunctor SATFAMGRP Strict.strictFractions
   saturatedToStrictFractions = inclusion Strict.strictFractions index
 
-  saturatedToUnivalent : Pseudofunctor SatFamGrp (UNIVGPD ℓ)
+  saturatedToUnivalent : Pseudofunctor SATFAMGRP (UNIVGPD ℓ)
   saturatedToUnivalent = pull index Strict.strictFractionToUnivalent
 
   familyCompletion : Pseudofunctor (FAMGRP ℓ) (UNIVGPD ℓ)
@@ -74,5 +74,5 @@ module FamilyMaps {ℓ} (R : (C : Category ℓ ℓ) → RezkCompletion C ℓ ℓ
                         ; esssurj = isWeakEquivalence.esssurj (w x y) })
 
   saturationBiessentiallySurjective : isBiessentiallySurjective saturation
-  saturationBiessentiallySurjective a = ∣ a , idAdjointEquivalence SatFamGrp a ∣₁
+  saturationBiessentiallySurjective a = ∣ a , idAdjointEquivalence SATFAMGRP a ∣₁
 ```

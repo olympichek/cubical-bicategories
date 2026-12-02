@@ -92,13 +92,13 @@ module SaturatedMaps {ℓ} (R : (C : Category ℓ ℓ) → RezkCompletion C ℓ 
   private
     U = UNIVGPD ℓ
 
-    lands : (a : Bicategory.Ob SatFamGrp) →
+    lands : (a : Bicategory.Ob SATFAMGRP) →
       splitObject (saturatedToUnivalent .Pseudofunctor.F₀ a)
     lands a = hasSkeletalPresentation≃hasSplit (saturatedToUnivalent .Pseudofunctor.F₀ a) .fst
       ∣ a , weakEquivalence (unit (R _)) (weak _) ∣₁
 
     represents : (u : Bicategory.Ob U) → splitObject u →
-      ∥ Σ[ a ∈ Bicategory.Ob SatFamGrp ] saturatedToUnivalent .Pseudofunctor.F₀ a ≡ u ∥₁
+      ∥ Σ[ a ∈ Bicategory.Ob SATFAMGRP ] saturatedToUnivalent .Pseudofunctor.F₀ a ≡ u ∥₁
     represents u s = PT.map (λ (a , e) → a ,
       Σ≡Prop (λ x → isPropIsGroupoidCategory {C = x .fst})
         (Σ≡Prop (λ _ → isPropIsUnivalent)
@@ -109,7 +109,7 @@ module SaturatedMaps {ℓ} (R : (C : Category ℓ ℓ) → RezkCompletion C ℓ 
     module SatImage = ImageTest U splitObject saturatedToUnivalent lands represents
     module FamImage = ImageTest U splitObject familyCompletion lands represents
 
-  saturatedToSplit : Pseudofunctor SatFamGrp (SPLITUNIVGPD ℓ)
+  saturatedToSplit : Pseudofunctor SATFAMGRP (SPLITUNIVGPD ℓ)
   saturatedToSplit = restrictCodomain saturatedToUnivalent splitObject lands
 
   familyToSplit : Pseudofunctor (FAMGRP ℓ) (SPLITUNIVGPD ℓ)

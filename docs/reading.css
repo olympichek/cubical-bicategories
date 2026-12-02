@@ -61,3 +61,277 @@ footer { padding-block: 1rem; border-top: 1px solid var(--border); font-size: .8
 .Agda :is(.Error, .TerminationProblem) { color: var(--pink); background: var(--panel); text-decoration: underline wavy; }
 .Agda a[href]:hover, .Agda [href].hover-highlight { color: var(--text); background: var(--hover); }
 .Agda a:target { color: var(--heading); background: var(--highlight); outline: 1px solid var(--yellow); scroll-margin-top: 2rem; }
+
+/* Linked diagrams in the overview and literate proof pages. */
+.result-map {
+  --wire: #979a88;
+  margin: 1.4rem 0;
+  padding: clamp(.75rem, 2.5vw, 1.4rem);
+  border: 1px solid var(--border);
+  border-radius: .55rem;
+  background: var(--panel);
+  line-height: 1.4;
+}
+.result-map figcaption { margin-bottom: .85rem; color: var(--heading); font-weight: 650; }
+.result-map p { margin: 0; min-width: 0; }
+.result-map > p { margin-block: .8rem; font-size: .92rem; }
+.result-map > p:last-child { margin-bottom: 0; }
+.result-map :is(.map-node, .result-map-node) {
+  display: grid;
+  align-content: center;
+  gap: .24rem;
+  height: 100%;
+  box-sizing: border-box;
+  padding: .7rem .45rem;
+  border: 1px solid var(--border);
+  border-radius: .35rem;
+  background: var(--page);
+  text-align: center;
+  text-decoration: none;
+}
+.result-map :is(.map-node, .result-map-node):is(:hover, :focus-visible) {
+  background: var(--hover);
+  border-color: var(--cyan);
+}
+.result-map :is(.map-node, .result-map-node):hover { text-decoration: underline; }
+.result-map-grid { display: grid; }
+.result-map .map-result {
+  border-color: #52716c;
+  background: #232e2a;
+}
+/* Each column represents the same step across the three factorizations. */
+.factor-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.1rem minmax(0, 1.4fr) 4.1rem
+                         minmax(0, 1.4fr) 3.6rem minmax(0, .95fr);
+  align-items: stretch;
+  margin-block: 1rem;
+}
+.factor-track > p { display: grid; align-items: stretch; }
+.factor-track .map-node { font-size: .92rem; font-weight: 600; padding-inline: .2rem; }
+.result-map .factor-arrow {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  font-size: .8rem;
+  padding-top: .15rem;
+  min-height: 2rem;
+}
+.factor-arrow::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: .4rem;
+  height: .55rem;
+  background: var(--wire);
+  clip-path: polygon(0 40%, calc(100% - .45rem) 40%, calc(100% - .45rem) 0,
+                     100% 50%, calc(100% - .45rem) 100%, calc(100% - .45rem) 60%, 0 60%);
+}
+.factor-arrow:is(:hover, :focus-visible)::before { background: currentColor; }
+.result-map .factor-arrow::after { top: 1.3rem; bottom: auto; font-size: .78rem; }
+
+.choice-alternatives { margin: 0; padding: 0; }
+.choice-alternatives > li {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr);
+  gap: 1rem;
+  padding: .8rem 1rem;
+  background: var(--page);
+  border: 1px solid var(--border);
+  border-radius: .35rem;
+}
+.choice-alternatives > li + li { margin-top: 1.8rem; }
+.choice-alternatives > li + li::before {
+  content: '≃' / '';
+  position: absolute;
+  bottom: 100%;
+  width: 100%;
+  line-height: 1.8rem;
+  text-align: center;
+  color: var(--muted);
+}
+.choice-alternatives ul { margin: 0; padding-left: 1.1rem; }
+.choice-alternatives li li + li { margin-top: .35rem; }
+
+.result-map-grid {
+  --shaft: 2px;
+  --arrowhead: .4rem;
+  /* The shafts align with the ends of the diagonal paths at 5% and 95%. */
+  --side-shaft: 14.7%;
+  grid-template-columns: minmax(0, 34fr) minmax(0, 32fr) minmax(0, 34fr);
+  grid-template-rows: auto auto auto auto auto [triangle] auto [target] auto;
+  text-align: center;
+}
+.result-map-grid > p {
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+}
+.result-map-grid a { padding: .25rem; overflow-wrap: anywhere; }
+.result-map-grid .result-map-node { font-weight: 600; }
+.result-map-grid > p:has(.result-map-node),
+.result-map-grid .result-map-node { width: 100%; }
+.result-map-across, .result-map-down, .result-map-proof { font-size: .9rem; }
+.map-equality { display: block; font-size: 1.15rem; line-height: 1; }
+.result-map a.result-map-jump {
+  position: relative;
+  border-radius: .25rem;
+  padding-bottom: 1.05em;
+  text-decoration: underline;
+}
+.result-map-jump::after {
+  content: '↓' / '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: .1em;
+  line-height: 1;
+  text-align: center;
+  opacity: 0;
+}
+.result-map-jump:is(:hover, :focus-visible) {
+  color: var(--heading);
+  background: var(--hover);
+  text-decoration-thickness: .12em;
+}
+.result-map-jump:is(:hover, :focus-visible)::after { opacity: 1; }
+
+.result-map-grid a:is(.result-map-across, .result-map-down) {
+  --arrow-color: var(--wire);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  place-self: stretch;
+  min-width: 0;
+  background: transparent;
+}
+.result-map-grid a:is(.result-map-across, .result-map-down):is(:hover, :focus-visible) {
+  --arrow-color: currentColor;
+}
+.result-map-grid a:is(.result-map-across, .result-map-down)::before {
+  position: absolute;
+  content: '';
+  pointer-events: none;
+  background: var(--arrow-color);
+}
+.result-map-grid a:is(.result-map-across, .result-map-down)::after {
+  position: static;
+  pointer-events: none;
+}
+.result-map-grid a.result-map-across {
+  align-content: start;
+  padding: .25rem .2rem 1.65rem;
+}
+.result-map-grid .result-map-across::before {
+  inset: auto 0 24%;
+  height: calc(var(--arrowhead) * 2);
+  clip-path: polygon(0 calc(50% - var(--shaft) / 2),
+                     calc(100% - var(--arrowhead)) calc(50% - var(--shaft) / 2),
+                     calc(100% - var(--arrowhead)) 0, 100% 50%,
+                     calc(100% - var(--arrowhead)) 100%,
+                     calc(100% - var(--arrowhead)) calc(50% + var(--shaft) / 2),
+                     0 calc(50% + var(--shaft) / 2));
+}
+.result-map-grid a.result-map-down { min-height: 4.75rem; }
+.result-map-grid > p:nth-child(3n + 1) > a.result-map-down {
+  --shaft-position: var(--side-shaft);
+  padding-left: calc(var(--side-shaft) + .4rem);
+}
+.result-map-grid > p:nth-child(3n) > a.result-map-down {
+  --shaft-position: calc(100% - var(--side-shaft));
+  padding-right: calc(var(--side-shaft) + .4rem);
+}
+.result-map-grid .result-map-down:not(.result-map-diagonal)::before {
+  inset: 0 auto 0 var(--shaft-position);
+  width: calc(var(--arrowhead) * 2);
+  transform: translateX(-50%);
+  clip-path: polygon(calc(50% - var(--shaft) / 2) 0, calc(50% + var(--shaft) / 2) 0,
+                     calc(50% + var(--shaft) / 2) calc(100% - var(--arrowhead)),
+                     100% calc(100% - var(--arrowhead)), 50% 100%,
+                     0 calc(100% - var(--arrowhead)),
+                     calc(50% - var(--shaft) / 2) calc(100% - var(--arrowhead)));
+}
+
+.result-map-grid > p:has(.result-map-diagonal),
+.result-map-grid > p:has(.result-map-triangle-proof) { grid-row: triangle; }
+.result-map-grid > p:has(.result-map-diagonal-left) { grid-column: 1; }
+.result-map-grid > p:has(.result-map-triangle-proof) {
+  grid-column: 2;
+  align-items: start;
+  padding-top: .5rem;
+}
+.result-map-grid > p:has(.result-map-diagonal-right) { grid-column: 3; }
+.result-map-grid a.result-map-diagonal {
+  align-content: start;
+  box-sizing: border-box;
+  min-height: 8rem;
+  padding-top: .75rem;
+}
+.result-map-grid .result-map-diagonal::before {
+  bottom: 0;
+  width: calc(var(--arrowhead) * 2);
+  height: var(--arrowhead);
+  transform: translateX(-50%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.result-map-grid .result-map-diagonal-left::before { left: calc(36% / .34); }
+.result-map-grid .result-map-diagonal-right::before { left: calc(-2% / .34); }
+.result-map-diagonal-path {
+  position: absolute;
+  top: 0;
+  width: calc(50% / .34);
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.result-map-diagonal-left .result-map-diagonal-path { left: 0; }
+.result-map-diagonal-right .result-map-diagonal-path { right: 0; }
+.result-map-diagonal-path path { fill: none; stroke: var(--arrow-color); stroke-width: var(--shaft); }
+.result-map-diagonal-path .result-map-diagonal-hit {
+  stroke: transparent;
+  stroke-width: 1.4rem;
+  pointer-events: stroke;
+}
+.result-map-grid > p:has(.result-map-target) {
+  grid-row: target;
+  grid-column: 1 / -1;
+  width: 44%;
+  margin: auto;
+}
+
+@media (max-width: 48rem) {
+  .factor-track { grid-template-columns: 1fr; }
+  .factor-track + .factor-track { padding-top: 1rem; border-top: 1px solid var(--border); }
+  .factor-track > p:has(.factor-arrow) { justify-items: center; }
+  .result-map .factor-arrow {
+    align-content: center;
+    justify-content: start;
+    min-height: 2.2rem;
+    padding: 0 .45rem 0 1.2rem;
+  }
+  .factor-arrow::before {
+    inset: 0 auto 0 .4rem;
+    width: .55rem;
+    height: auto;
+    clip-path: polygon(40% 0, 60% 0, 60% calc(100% - .45rem), 100% calc(100% - .45rem),
+                       50% 100%, 0 calc(100% - .45rem), 40% calc(100% - .45rem));
+  }
+  .result-map .factor-arrow::after { position: static; place-self: center; }
+}
+
+@media (max-width: 40rem) {
+  .choice-alternatives > li { grid-template-columns: 1fr; gap: .45rem; }
+}
+
+@media (max-width: 32rem) {
+  .result-map:has(.result-map-grid) { margin-inline: -.5rem; padding-inline: .5rem; }
+  .result-map-grid .result-map-node { padding-inline: .15rem; font-size: .79rem; }
+  .result-map-grid :is(.result-map-down, .result-map-across, .result-map-proof) {
+    padding-inline: .15rem;
+    font-size: .8rem;
+  }
+}

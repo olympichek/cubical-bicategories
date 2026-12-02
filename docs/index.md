@@ -64,6 +64,47 @@ $$
 
 The objects of $\mathrm{REPRUNIVCAT}$ are the univalent categories admitting a **strict presentation**, meaning there merely exists a weak equivalence from a strict category. Such a presentation exists exactly when the object type admits a small set cover, a surjection onto it from a small set. [Strict fraction computation](../src/Bicategories/Categories/Completion.lagda.md?plain=1#L41) · [Characterization of strict presentations](../src/Bicategories/Categories/Presentation.lagda.md?plain=1#L71)
 
+<figure class="result-map" id="completion-chains" aria-labelledby="chains-caption">
+<figcaption id="chains-caption">Routes from CAT and STRICTCAT to UNIVCAT</figcaption>
+
+Ordinary completion factors through localization in both rows. Each **Complete** arrow exhibits its target as the bicategorical Rezk completion of the preceding fraction bicategory.
+
+<div class="factor-track">
+
+[CAT](../src/Bicategories/Instances/Categories.lagda.md?plain=1#L103){.map-node}
+
+[Localize](../src/Bicategories/Categories/Completion/Small.lagda.md?plain=1#L105){.factor-arrow .result-map-jump aria-label="Localize categories at weak equivalences"}
+
+[Frac(CAT)](../src/Bicategories/Categories/Completion/Maps.lagda.md?plain=1#L194){.map-node}
+
+[Complete](../src/Bicategories/Categories/Completion/Small.lagda.md?plain=1#L72){.factor-arrow .result-map-jump aria-label="Rezk completion unit for category fractions"}
+
+[UNIVCAT](../src/Bicategories/Categories/Completion/Small.lagda.md?plain=1#L48){.map-node .map-result}
+
+</div>
+
+<div class="factor-track">
+
+[STRICTCAT](../src/Bicategories/Instances/Categories.lagda.md?plain=1#L112){.map-node}
+
+[Localize](../src/Bicategories/Categories/Completion/Maps.lagda.md?plain=1#L113){.factor-arrow .result-map-jump aria-label="Localize strict categories at weak equivalences"}
+
+[Frac(STRICTCAT)](../src/Bicategories/Categories/Completion/Maps.lagda.md?plain=1#L111){.map-node}
+
+[Complete](../src/Bicategories/Categories/Completion/Small.lagda.md?plain=1#L76){.factor-arrow .result-map-jump aria-label="Rezk completion unit for strict category fractions"}
+
+[REPRUNIVCAT](../src/Bicategories/Categories/Completion/Small.lagda.md?plain=1#L51){.map-node .map-result}
+
+[Include](../src/Bicategories/Categories/Completion/Maps.lagda.md?plain=1#L54){.factor-arrow .result-map-jump aria-label="Include the strictly representable univalent categories"}
+
+[UNIVCAT](../src/Bicategories/Instances/Categories.lagda.md?plain=1#L109){.map-node}
+
+</div>
+
+The last inclusion reaches every univalent category exactly when [sets cover small 1-types](../src/Bicategories/Categories/Completion/Maps.lagda.md?plain=1#L54).
+
+</figure>
+
 Three canonical maps describe what happens to arrows and objects.
 
 - **From strict categories to their fractions.** The localization unit from $\mathrm{STRICTCAT}$ to $\operatorname{Frac}(\mathrm{STRICTCAT})$ is a weak biequivalence exactly when set-based choice $\mathrm{AC}_0$ holds. This principle says that a family of merely inhabited small sets indexed by a small set merely admits a choice function. It supplies simultaneous representatives for the objects of a functor, so the functor between completions lifts up to natural isomorphism to a functor between strict categories. [Proof of the choice criterion](../src/Bicategories/Categories/Completion/Maps.lagda.md?plain=1#L115) · [Lifting argument](../src/Bicategories/Categories/FunctorLifting.lagda.md?plain=1#L182)
@@ -76,9 +117,56 @@ A **groupoid** is a category in which every arrow is invertible. The same compar
 
 A skeletal strict groupoid is a set-indexed family of groups. Its classifying 1-type is the disjoint sum of their pointed connected deloopings. A functor acts by a function on indices and a group homomorphism at each index. Natural transformations act by conjugation. A weak equivalence between skeletal strict groupoids has a strict inverse, so the identity already localizes their bicategory $\mathrm{FAMGRP}$ at weak equivalences. [Families and their maps](../src/Bicategories/Groupoids/Families.lagda.md) · [Deloopings and pointed maps](../src/Bicategories/OneTypes/Groups.lagda.md) · [Skeletal localization](../src/Bicategories/Groupoids/SkeletalInclusion.lagda.md)
 
+Every strict groupoid merely admits a skeleton exactly when set choice holds. [Skeleton criterion](../src/Bicategories/Groupoids/Skeletal.lagda.md?plain=1#L235)
+
 The canonical map $\mathrm{FAMGRP}\to\mathrm{UNIVGPD}$ has an object criterion and a hom criterion. A univalent groupoid has a skeletal presentation exactly when its component projection merely admits a section. Functors between completions lift up to natural isomorphism exactly when every set-indexed family of group torsors merely has a simultaneous choice of points. Globally, this torsor choice principle is equivalent to set choice. [Skeletal presentations](../src/Bicategories/Groupoids/Decomposition/ClassifyingType.lagda.md) · [Functor lifting](../src/Bicategories/Groupoids/MorphismLifting.lagda.md) · [Torsor choice](../src/Bicategories/Principles/TorsorChoice.lagda.md)
 
-Using all functors between completed families as homs gives $\mathrm{SatFamGrp}$. Its bicategorical completion consists of the univalent groupoids with merely split components, without any choice assumption. For $\mathrm{FAMGRP}$ itself, the canonical identification of its completion with $\mathrm{UNIVGPD}$, including the unit, is equivalent to $\mathrm{AC}_0$ together with set covers of 1-types. [Saturation](../src/Bicategories/Groupoids/Saturation.lagda.md) · [Completion computations](../src/Bicategories/Groupoids/Completion/Skeletal.lagda.md)
+Using all functors between completed families as homs gives $\mathrm{SATFAMGRP}$. Its bicategorical completion consists of the univalent groupoids with merely split components, without any choice assumption. For $\mathrm{FAMGRP}$ itself, the canonical identification of its completion with $\mathrm{UNIVGPD}$, including the unit, is equivalent to $\mathrm{AC}_0$ together with set covers of 1-types. [Saturation](../src/Bicategories/Groupoids/Saturation.lagda.md) · [Completion computations](../src/Bicategories/Groupoids/Completion/Skeletal.lagda.md)
+
+<figure class="result-map" id="groupoid-chains" aria-labelledby="comparison-caption">
+<figcaption id="comparison-caption">Routes from STRICTGPD and FAMGRP to UNIVGPD</figcaption>
+
+<div class="factor-track">
+
+[STRICTGPD](../src/Bicategories/Instances/Groupoids.lagda.md?plain=1#L36){.map-node}
+
+[Localize](../src/Bicategories/Groupoids/Completion/Maps.lagda.md?plain=1#L167){.factor-arrow .result-map-jump aria-label="Localize strict groupoids at weak equivalences"}
+
+[Frac(STRICTGPD)](../src/Bicategories/Groupoids/Completion/Maps.lagda.md?plain=1#L160){.map-node}
+
+[Complete](../src/Bicategories/Groupoids/Completion/Small.lagda.md?plain=1#L58){.factor-arrow .result-map-jump aria-label="Rezk completion unit for strict groupoid fractions"}
+
+[REPRUNIVGPD](../src/Bicategories/Groupoids/Completion/Small.lagda.md?plain=1#L43){.map-node .map-result}
+
+[Include](../src/Bicategories/Groupoids/Completion/Maps.lagda.md?plain=1#L52){.factor-arrow .result-map-jump aria-label="Include the strictly representable univalent groupoids"}
+
+[UNIVGPD](../src/Bicategories/Instances/Groupoids.lagda.md?plain=1#L39){.map-node}
+
+</div>
+
+<div class="factor-track">
+
+[FAMGRP](../src/Bicategories/Groupoids/Families/Base.lagda.md?plain=1#L20){.map-node}
+
+[Saturate](../src/Bicategories/Groupoids/Saturation/Base.lagda.md?plain=1#L38){.factor-arrow .result-map-jump aria-label="Saturate the homs of families of groups"}
+
+[SATFAMGRP](../src/Bicategories/Groupoids/Saturation/Base.lagda.md?plain=1#L35){.map-node}
+
+[Complete](../src/Bicategories/Groupoids/Completion/Skeletal.lagda.md?plain=1#L48){.factor-arrow .result-map-jump aria-label="Rezk completion unit for saturated families"}
+
+[SPLITUNIVGPD](../src/Bicategories/Groupoids/Completion/Skeletal.lagda.md?plain=1#L44){.map-node .map-result}
+
+[Include](../src/Bicategories/Groupoids/Saturation.lagda.md?plain=1#L75){.factor-arrow .result-map-jump aria-label="Include the split univalent groupoids"}
+
+[UNIVGPD](../src/Bicategories/Instances/Groupoids.lagda.md?plain=1#L39){.map-node}
+
+</div>
+
+The **Complete** arrows reach the strictly presentable and the split univalent groupoids, respectively, without any choice assumption. The final inclusions reach every univalent groupoid exactly under [set covers](../src/Bicategories/Groupoids/Completion/Maps.lagda.md?plain=1#L52) in the upper row and [splitting](../src/Bicategories/Groupoids/Saturation.lagda.md?plain=1#L75) in the lower row. The [commutative diagram](../src/Bicategories/Groupoids/Saturation/Diagram.lagda.md#groupoid-comparison) shows how the skeletal inclusion relates the two routes.
+
+</figure>
+
+The [choice principles](../src/Bicategories/Principles.lagda.md) page explains how the hypotheses in these two computations are related.
 
 ## Maximality of the bicategory of univalent categories
 

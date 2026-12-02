@@ -40,12 +40,12 @@ module SkeletalPaths {ℓ} (R : (C : Category ℓ ℓ) → RezkCompletion C ℓ 
     U = UNIVGPD ℓ
     Split = SPLITUNIVGPD ℓ
 
-  module FromSaturation (T : RC₂.RezkCompletion M.SatFamGrp (ℓ-suc ℓ) ℓ ℓ) where
+  module FromSaturation (T : RC₂.RezkCompletion M.SATFAMGRP (ℓ-suc ℓ) ℓ ℓ) where
     rezkSaturatedFamily≡SplitUnivalent : RC₂.RezkCompletion.completion T ≡ Split
     rezkSaturatedFamily≡SplitUnivalent = criterionPath T S.saturatedToSplit
       (isUnivalentSplit ℓ) S.isWeakBiequivalenceSaturatedToSplit
 
-    saturatedFamilyUnitPath : PathP (λ i → Pseudofunctor M.SatFamGrp
+    saturatedFamilyUnitPath : PathP (λ i → Pseudofunctor M.SATFAMGRP
       (rezkSaturatedFamily≡SplitUnivalent i)) (RC₂.RezkCompletion.unit T) S.saturatedToSplit
     saturatedFamilyUnitPath = criterionUnitPath T S.saturatedToSplit (isUnivalentSplit ℓ)
       S.isWeakBiequivalenceSaturatedToSplit
@@ -57,7 +57,7 @@ module SkeletalPaths {ℓ} (R : (C : Category ℓ ℓ) → RezkCompletion C ℓ 
       rezkSaturatedFamily≡UnivalentUnderSplit =
         criterionPath T M.saturatedToUnivalent isUnivalentUNIVGPD w
 
-      saturatedFamilyUnitPathUnderSplit : PathP (λ i → Pseudofunctor M.SatFamGrp
+      saturatedFamilyUnitPathUnderSplit : PathP (λ i → Pseudofunctor M.SATFAMGRP
         (rezkSaturatedFamily≡UnivalentUnderSplit i)) (RC₂.RezkCompletion.unit T) M.saturatedToUnivalent
       saturatedFamilyUnitPathUnderSplit =
         criterionUnitPath T M.saturatedToUnivalent isUnivalentUNIVGPD w

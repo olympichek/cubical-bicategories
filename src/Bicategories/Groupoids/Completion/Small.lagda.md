@@ -115,7 +115,7 @@ module Families (ℓ : Level) where
 
   private module Paths = G.SkeletalPaths {ℓ} HIT.smallCompletion HIT.isWeakEquivalenceUnit
   open Paths.FromFamilies (Small.package (FAMGRP ℓ)) public
-  open Paths.FromSaturation (Small.package SatFamGrp) public
+  open Paths.FromSaturation (Small.package SATFAMGRP) public
 
   module _ (ac : SetChoice ℓ) where
     private

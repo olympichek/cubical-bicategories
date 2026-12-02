@@ -152,6 +152,7 @@ import Bicategories.OneTypes.Delooping
 import Bicategories.OneTypes.Groups
 import Bicategories.OneTypes.Groups.Restriction
 import Bicategories.PathReasoning
+import Bicategories.Principles
 import Bicategories.Principles.Countermodels
 import Bicategories.Principles.OneTypeChoice
 import Bicategories.Principles.Relationships
